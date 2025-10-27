@@ -22,6 +22,7 @@ const Login = () => {
         e.preventDefault();
         try {
           const {data } = await api.post( `/api/users/${state}`, formData )
+          console.log(data);
           dispatch ( login( data ) )
           localStorage.setItem( "token", data.token )
           toast.success( data.message )

@@ -15,6 +15,7 @@ const generateToken = (userId)=> {
 export const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
+        console.log(req.body);
         // check is required fields are present
         if (!name || !email || !password) {
             return res.status(400).json({ message: "Missing required fields" });
@@ -50,6 +51,7 @@ export const registerUser = async (req, res) => {
 export const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
+        console.log(req.body);
         
         //check if user already exists
         const user = await User.findOne({ email });
